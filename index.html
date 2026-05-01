@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#1b1d0e",
+                    "surface-container-high": "#eaead1",
+                    "primary-fixed-dim": "#e3beb8",
+                    "secondary-fixed-dim": "#b6d088",
+                    "on-primary-fixed": "#2b1613",
+                    "tertiary-container": "#cba72f",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "on-tertiary-container": "#4e3d00",
+                    "secondary-fixed": "#d2eca2",
+                    "surface-variant": "#e4e4cc",
+                    "on-secondary": "#ffffff",
+                    "secondary": "#50652a",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffe088",
+                    "on-secondary-container": "#546a2e",
+                    "background": "#fbfbe2",
+                    "on-primary-container": "#ae8d87",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#745853",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#5b403c",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#241a00",
+                    "primary": "#271310",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f5f5dc",
+                    "surface-container": "#efefd7",
+                    "outline-variant": "#d3c3c0",
+                    "tertiary": "#735c00",
+                    "secondary-container": "#cfe99f",
+                    "inverse-surface": "#303221",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "primary-container": "#3e2723",
+                    "surface": "#fbfbe2",
+                    "on-secondary-fixed-variant": "#394d14",
+                    "surface-dim": "#dbdcc3",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#504442",
+                    "on-secondary-fixed": "#131f00",
+                    "primary-fixed": "#ffdad4",
+                    "surface-bright": "#fbfbe2",
+                    "surface-container-highest": "#e4e4cc",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#e3beb8",
+                    "outline": "#827472",
+                    "inverse-on-surface": "#f2f2d9",
+                    "on-background": "#1b1d0e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "margin-edge": "48px",
+                    "section-gap": "120px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "display-xl": ["Noto Serif"],
+                    "headline-lg": ["Noto Serif"],
+                    "headline-md": ["Noto Serif"],
+                    "body-lg": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "label-sm": ["Manrope"]
+            },
+            "fontSize": {
+                    "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.dotted-leader {
+    flex-grow: 1;
+    border-bottom: 1px dotted #827472;
+    margin: 0 8px 4px
+    }
+.editorial-image-overlay {
+    mix-blend-mode: multiply;
+    opacity: 0.1
+    }
+.grain-texture {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCtS1RgqwpST315bi6wOh_6md0of8HBAdbDwl9tVYjX-hmkPSoWJgx2MF3yfyg6Np8-uwRNgvbVWmeNj0x6vMAej7l0T62SW5Of1dDy8pBX1PEscU1JKtQa3c7C783bckDbRSDNgqi8dNjIWnkGNy38sKlukQTnZT-bH0gey9AWJQeusSH48S5b7N2X_dfm9SDPmb7nnQNmVP5dSrZK5IT_pGEtuC-ab6wOm8f1J4peeHYwhs4epRnkRkyT8dO1OTFCpqqB6_VuzG0Z)
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <script src="script.js" defer></script>
+  </head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<nav class="fixed top-0 z-50 w-full bg-stone-50/80 dark:bg-stone-950/80 backdrop-blur-md border-b border-stone-200/40 dark:border-stone-800/40 h-24">
+<div class="flex justify-between items-center w-full px-8 md:px-16 max-w-screen-2xl mx-auto h-full">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-stone-900 dark:text-stone-50 cursor-pointer" data-icon="menu">menu</span>
+</div>
+<div class="font-serif text-3xl tracking-[0.25em] text-stone-900 dark:text-stone-50">KAIZEN</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-8 font-serif tracking-widest uppercase text-sm">
+<a class="text-stone-900 dark:text-stone-50 border-b border-stone-900 dark:border-stone-50 pb-1 hover:text-stone-600 transition-all duration-500" href="#menu">Menu</a>
+<a class="text-stone-400 dark:text-stone-500 hover:text-stone-600 transition-all duration-500" href="#">Story</a>
+<a class="text-stone-400 dark:text-stone-500 hover:text-stone-600 transition-all duration-500" href="#">Journal</a>
+</div>
+
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative w-full h-[795px] flex items-center justify-center pt-24 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="High-end coffee aesthetic" class="w-full h-full object-cover grayscale-[20%] contrast-125" data-alt="A cinematic, high-contrast photograph of a minimalist marble coffee bar with soft morning light streaming through a window. A single, perfectly poured latte with intricate latte art sits on a dark stone coaster. The scene is bathed in warm, earthy tones of cream and deep espresso brown, reflecting the luxury editorial aesthetic of a high-end specialty coffee brand. The atmosphere is quiet, serene, and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClAHx6krlwq_5BtUE5qpNjEysRtGPEFzOGwjEnlLytMQI3sMdDEzycxzBKjMVcZPX-NB6Dh-AFWH7KCw4hjT4TkiEW9rRIojasSt8rPmSD5IwmT5NC2tOodxSzkBlY5xXdBF5lXpjWVTp-RQc2ZPYR9eaF2GVxSSTuPc2oTTGeCLk0_3ZsnVproOa-QfiTUyk99nxnAaVfR9tg9JbapKzH4_Ns6krQPFtzbGkNlO2lt-eFkKN5vhPbfyFhOFeOsF4mdRVH9kf3zG7n"/>
+<div class="absolute inset-0 bg-primary/20"></div>
+</div>
+<div class="relative z-10 text-center px-6">
+<span class="font-label-sm text-label-sm text-surface uppercase tracking-[0.4em] mb-4 block">Crafting Perfection</span>
+<h1 class="font-display-xl text-display-xl text-surface uppercase mb-8 leading-none">KAIZEN</h1>
+<div class="flex justify-center">
+<button class="px-10 py-4 bg-primary text-on-primary font-label-sm text-label-sm tracking-widest uppercase hover:bg-primary-container transition-colors duration-500">
+                    Discover the Ritual
+                </button>
+</div>
+</div>
+</header>
+<!-- Signature Showcase -->
+<section id="signature-creations" class="py-section-gap px-margin-edge max-w-container-max mx-auto">
+<div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="max-w-xl">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Signature Creations</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Our master baristas' curated selections, where traditional techniques meet contemporary flavor profiles.</p>
+</div>
+<div class="hidden md:block">
+<a class="font-label-sm text-label-sm text-tertiary-fixed-variant uppercase border-b border-tertiary tracking-widest pb-1" href="#">View All Signatures</a>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+<!-- Spanish Latte -->
+<div class="group cursor-pointer">
+<div class="aspect-[4/5] mb-6 overflow-hidden bg-surface-container-low relative">
+<img alt="Spanish Latte" class="w-full h-full object-cover grayscale-[10%] group-hover:scale-105 transition-transform duration-700" data-alt="An editorial-style close-up photograph of a Spanish Latte in a heavy, crystal-clear glass. The drink shows beautiful layering of condensed milk at the bottom, rich espresso in the middle, and velvety steamed milk on top. The lighting is moody and dramatic, focusing on the textures of the liquid. The background is a dark, matte stone surface, emphasizing a luxury cafe aesthetic with warm cream and brown tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm9-8N3dwQDjDs4rCVAZTVAp_hLCOxnaxr9OioTID-SSMMIXWOltP2qIqW9HLf5lRAHR2EOHsQrydk3EJ7L0_3n1zzkaI16ZhvTGKtC7x1jGdwHVu8KwotmvswI2iNSQOtnueoY-prTUrJsMwCu2LYeFMUh1wmL_9oYxDIGu7Tvz7_xmP7KPT4A_-b_o7nEPKA-BTHKtjzscPvDQmQ-3w4tCYbLzB7Q3jEQ0JgvBShF5sfSGH5zeNpS42rwHbNCkjnWkqd7r3YuCAl"/>
+<div class="absolute top-4 left-4 bg-surface/90 px-3 py-1 font-label-sm text-label-sm uppercase tracking-tighter">Iconic</div>
+</div>
+<div class="flex justify-between items-baseline border-b border-outline-variant pb-2">
+<h3 class="font-headline-md text-headline-md text-primary">Spanish Latte</h3>
+<span class="font-headline-md text-headline-md text-tertiary">$6.50</span>
+</div>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant">Double ristretto, sweetened condensed milk, and organic textured milk.</p>
+</div>
+<!-- Pistachio Latte -->
+<div class="group cursor-pointer md:mt-24">
+<div class="aspect-[4/5] mb-6 overflow-hidden bg-surface-container-low relative">
+<img alt="Pistachio Latte" class="w-full h-full object-cover grayscale-[10%] group-hover:scale-105 transition-transform duration-700" data-alt="A premium beverage photograph of a Pistachio Latte served in a minimalist ceramic cup. A dusting of finely crushed green pistachios sits on the foam. The image uses a shallow depth of field, blurring a sophisticated café interior in the background. The lighting is soft and natural, emphasizing the creamy texture of the latte. The color palette is composed of muted greens, soft creams, and warm wood tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7llRa2YdhEH_phjNNRgdq9wEFksfoJR2nHFPi4cmWdC2hgmZj2_fNFkLYkZOxrzQsZu6mJATujltNx5MRF7Y4TMTE7ZWXemmk1hcZZaJ0RjXOomqMrL7SrvCRQVzwQTWsj6bniPDQfR2qPMO_Dzei-v5d-eITUdL2QmLUMKG-RMaXSkvZpPFMPkWr1NYh3cyqMn0_5vu6iTtcxPqLbPYtIoXML7QSicssjAI0OLNpXdtwKEGS3i_-gSEsp0TcOMtR9tQdjf_w3a60"/>
+<div class="absolute top-4 left-4 bg-surface/90 px-3 py-1 font-label-sm text-label-sm uppercase tracking-tighter">seasonal</div>
+</div>
+<div class="flex justify-between items-baseline border-b border-outline-variant pb-2">
+<h3 class="font-headline-md text-headline-md text-primary">Pistachio Latte</h3>
+<span class="font-headline-md text-headline-md text-tertiary">$7.25</span>
+</div>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant">House-made pistachio praline, premium espresso, and steamed whole milk.</p>
+</div>
+</div>
+</section>
+<!-- Main Menu -->
+<section id="menu" class="bg-surface-container-lowest py-section-gap">
+<div class="max-w-screen-xl mx-auto px-margin-edge">
+<div class="text-center mb-24">
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-[0.3em]">The Full Collection</span>
+<h2 class="font-display-xl text-headline-lg md:text-display-xl text-primary mt-4">KAIZEN MENU</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-x-24 gap-y-16">
+<!-- Coffee Classics -->
+<div>
+<h3 class="font-headline-md text-headline-md text-primary border-b-2 border-primary-container pb-4 mb-8 flex items-center justify-between">
+                        COFFEE 
+                        <span class="material-symbols-outlined text-primary" data-icon="coffee">coffee</span>
+</h3>
+<div class="space-y-6">
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Espresso</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">20 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Americano</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">20 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Cortado</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">28 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Flat White</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">28 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Cappuccino</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">32 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Caffè Latte</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">32 DH</span>
+</div>
+</div>
+</div>
+<!-- Matcha Bar -->
+<div>
+<h3 class="font-headline-md text-headline-md text-secondary border-b-2 border-secondary-container pb-4 mb-8 flex items-center justify-between">
+                        Matcha Bar
+                        <span class="material-symbols-outlined text-secondary" data-icon="spa">spa</span>
+</h3>
+<div class="space-y-6">
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Matcha Latte</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">45 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Strawberry/Respberry</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">55 Dh</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Mango/Passion Fruit </span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">55 DH</span>
+</div>
+
+</div>
+</div>
+<!-- Sweet & Indulgent -->
+<div>
+<h3 class="font-headline-md text-headline-md text-tertiary border-b-2 border-tertiary-container pb-4 mb-8 flex items-center justify-between">
+                        Sweet Drinks
+                        <span class="material-symbols-outlined text-tertiary" data-icon="ice_cream">icecream</span>
+</h3>
+<div class="space-y-6">
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Hot Chocolate</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">35 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Spanish Latte</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">45 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">White Mocha</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">45 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Pistachio Latte</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">45 DH</span>
+</div>
+</div>
+</div>
+<!-- Pour-Over -->
+<div>
+<h3 class="font-headline-md text-headline-md text-primary border-b-2 border-primary-container pb-4 mb-8 flex items-center justify-between">
+                         Pour-Over
+                        <span class="material-symbols-outlined text-primary" data-icon="water_drop">water_drop</span>
+</h3>
+<div class="space-y-6">
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Ethiopia </span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">58 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Kenya </span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">58 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Tanzania</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">55 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Guatemala</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">55 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Mexico</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">55 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Peru</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">53 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Indonesia</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">58 DH</span>
+</div>
+</div>
+</div>
+
+
+<!--NON COFFEE-->
+
+<div>
+
+<h3 class="font-headline-md text-headline-md text-primary border-b-2 border-primary-container pb-4 mb-8 flex items-center justify-between">
+                         Non Coffee
+                        <span class="material-symbols-outlined text-primary" data-icon="coffee">coffee</span>
+</h3>
+<div class="space-y-6">
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Ube Latte</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">45 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Chai Latte</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">45 DH</span>
+</div>
+
+</div>
+</div>
+<!--NON COFFEE-->
+
+<div>
+<h3 class="font-headline-md text-headline-md text-tertiary border-b-2 border-tertiary-container pb-4 mb-8 flex items-center justify-between">
+                        Cold & Refreshing
+                        <span class="material-symbols-outlined text-tertiary" data-icon="ice_cream">icecream</span>
+</h3>
+<div class="space-y-6">
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Espresso Tonic</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">45 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Cold Brew</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">45 DH</span>
+</div>
+
+</div>
+</div>
+<!--NON COFFEE-->
+
+<div>
+
+<h3 class="font-headline-md text-headline-md text-secondary border-b-2 border-secondary-container pb-4 mb-8 flex items-center justify-between">
+                        Add-Ons
+                        <span class="material-symbols-outlined text-secondary" data-icon="spa">spa</span>
+</h3>
+<div class="space-y-6">
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Extra Espresso Shot</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">10 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Plan-Based Milk</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">7 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Flavoured Syrup</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">5 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Decaf Option</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">5 DH</span>
+</div>
+<div class="flex items-end">
+<span class="font-headline-md text-body-lg text-primary">Single-Origin Upgrade</span>
+<div class="dotted-leader"></div>
+<span class="font-label-sm text-label-sm text-primary">7 DH</span>
+</div>
+
+</div>
+</div>
+</div>
+<!-- Add-ons Bento -->
+<div class="mt-24 bg-surface-container p-12 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 editorial-image-overlay">
+<img alt="Coffee beans texture" class="w-full h-full object-cover" data-alt="A hyper-detailed, macro photograph of freshly roasted coffee beans. The beans have a glossy, oily sheen and deep espresso brown color. The lighting is focused, creating sharp highlights and deep shadows. The composition is artistic and textural, feeling tactile and luxurious, suitable for a premium brand backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN7NfcexZWHNbeWEKwu8F30H5srQcPDWews-8-BZm5aDkwoHxQVmuJkcVJMYhi09rWuYjb0NxuEg4yyESF0CmQmI7CYvsJCVOIQ1c1q1-_bWZqmJ4K2hLWxXQI13MsjGbnjAmFCUNAfL_MqVsJSQPINX87IkCmaJsQTa06Lz9uHsocK9_X9SOsDVIER3oB9yREEGzYpY9HT1BxlajjDC_X15k0wuGAZjqKK_PPDe1LPXSnqY3DbfXKYNLqyOyqA8HePAR8_w4RJcGi"/>
+</div>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md text-primary mb-8 uppercase tracking-widest">Enhancements</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Oat/Almond</p>
+<p class="font-headline-md text-headline-md text-primary">+$1.00</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Extra Shot</p>
+<p class="font-headline-md text-headline-md text-primary">+$1.50</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">House Syrup</p>
+<p class="font-headline-md text-headline-md text-primary">+$0.75</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Cold Foam</p>
+<p class="font-headline-md text-headline-md text-primary">+$1.25</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Seasonal Feature -->
+<section id="seasonal-feature" class="relative h-[707px] flex flex-col md:flex-row">
+<div class="w-full md:w-1/2 h-full relative">
+<img alt="Ceremonial Matcha" class="w-full h-full object-cover" data-alt="A top-down, minimalist editorial photograph of a ceremonial matcha preparation. A bamboo whisk (chasen) sits next to a dark ceramic bowl containing vibrant green, frothy matcha. The surface is a textured light linen. The lighting is soft and even, highlighting the intense natural green of the matcha against the neutral cream background. The mood is calm, traditional, and high-end." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ1mU7wY-IDdFYzQi0BlqzKAY4OVyDKoqM7WkQdSCFe5Z7c3YUHhSZJ3kYPlEbBO4En7NuIHDhkuA3LsZv6UHrsnERAdcYYoMpFUubRWmNhJ9MJl2Pjco_HzIROnvE9e0UIBgjU-o5-wCMem_CL7Mv6xgVoCwhp8BaGZ1b1pZiENqV9V2BZoL2YCBpf2azaqdWosDnmjEaHiu_Sxbs2LVFvl0ZxA3aQ7lPu3nQ3KbmnE6OQ3xIY-unI59JAbTE6taYZ-UCegrT0zCg"/>
+</div>
+<div class="w-full md:w-1/2 bg-primary text-surface flex flex-col justify-center px-12 md:px-24 py-16">
+<span class="font-label-sm text-label-sm text-tertiary-fixed uppercase tracking-[0.5em] mb-6">Seasonal Limited</span>
+<h2 class="font-display-xl text-headline-lg md:text-display-xl mb-6">Ceremonial Grade Matcha</h2>
+<p class="font-body-lg text-body-lg mb-10 text-on-primary-fixed-variant opacity-90 leading-relaxed">
+                Sourced from the hills of Uji, Japan. Our ceremonial grade matcha offers a complex profile of sweet grass, umami, and a velvety smooth finish. Whisked traditionally and served over your choice of premium organic milk.
+            </p>
+<button class="w-fit border border-surface px-8 py-3 font-label-sm text-label-sm tracking-widest uppercase hover:bg-surface hover:text-primary transition-all duration-500">
+                Taste the Tradition
+            </button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-stone-100 dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800 py-20">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-screen-xl mx-auto gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="font-serif text-lg tracking-widest text-stone-900 dark:text-stone-50">KAIZEN</div>
+<p class="font-serif text-xs tracking-wider text-stone-500 dark:text-stone-400">© 2024 KAIZEN SPECIALTY COFFEE. RITUAL IN EVERY SIP.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8 font-serif text-xs tracking-wider">
+<a class="text-stone-900 dark:text-stone-50 underline underline-offset-4 hover:text-stone-800 dark:hover:text-stone-200 transition-colors duration-300" href="#">Menu</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 transition-colors duration-300" href="#">Our Story</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 transition-colors duration-300" href="#">Journal</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 transition-colors duration-300" href="#">Locations</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 transition-colors duration-300" href="#">Sustainability</a>
+</div>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-stone-900 dark:text-stone-50 cursor-pointer" data-icon="alternate_email">alternate_email</span>
+<span class="material-symbols-outlined text-stone-900 dark:text-stone-50 cursor-pointer" data-icon="location_on">location_on</span>
+</div>
+</div>
+</footer>
+</body></html>
